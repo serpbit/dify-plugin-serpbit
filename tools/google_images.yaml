@@ -1,0 +1,177 @@
+identity:
+  name: google_images
+  author: serpbit
+  label:
+    en_US: Google Images
+    zh_Hans: Google 图片
+description:
+  human:
+    en_US: Pictures from Google Images with the original image's address, its size and the page it is on. 2 credits a page.
+    zh_Hans: Google 图片搜索结果，包含原图地址、尺寸和所在页面。每页 2 积分。
+  llm: Searches Google Images and returns pictures, each with the original image's URL, its size and the page it is on. Use it when the answer is a picture.
+parameters:
+- name: query
+  type: string
+  required: true
+  label:
+    en_US: Query
+    zh_Hans: 搜索词
+  human_description:
+    en_US: The search query, as typed into Google.
+    zh_Hans: 搜索词，与在 Google 中输入的一样。
+  llm_description: 'The search query, as typed into Google. Operators such as site: and quotes work.'
+  form: llm
+- name: country
+  type: string
+  required: false
+  label:
+    en_US: Country
+    zh_Hans: 国家
+  human_description:
+    en_US: 'Two-letter country code the results are for: us, gb, de. Default us.'
+    zh_Hans: 结果所属国家的两位代码：us、gb、de。默认 us。
+  llm_description: Two-letter country code the results are for, e.g. us, gb, de. Leave out for us.
+  form: llm
+- name: language
+  type: string
+  required: false
+  label:
+    en_US: Language
+    zh_Hans: 语言
+  human_description:
+    en_US: 'Google''s interface language: en, de, ja. Default en.'
+    zh_Hans: Google 界面语言：en、de、zh-CN。默认 en。
+  llm_description: Google's interface language, e.g. en, de, ja. Leave out for en.
+  form: llm
+- name: size
+  type: select
+  required: false
+  label:
+    en_US: Size
+    zh_Hans: 尺寸
+  human_description:
+    en_US: Only pictures of this size.
+    zh_Hans: 只要此尺寸的图片。
+  llm_description: Only pictures of this size. Leave out for any.
+  form: llm
+  options:
+  - value: any
+    label:
+      en_US: Any
+      zh_Hans: 不限
+  - value: large
+    label:
+      en_US: Large
+      zh_Hans: 大
+  - value: medium
+    label:
+      en_US: Medium
+      zh_Hans: 中
+  - value: icon
+    label:
+      en_US: Icon
+      zh_Hans: 图标
+- name: type
+  type: select
+  required: false
+  label:
+    en_US: Type
+    zh_Hans: 类型
+  human_description:
+    en_US: Only this kind of picture.
+    zh_Hans: 只要此类图片。
+  llm_description: Only this kind of picture. Leave out for any.
+  form: llm
+  options:
+  - value: any
+    label:
+      en_US: Any
+      zh_Hans: 不限
+  - value: photo
+    label:
+      en_US: Photo
+      zh_Hans: 照片
+  - value: clipart
+    label:
+      en_US: Clip art
+      zh_Hans: 剪贴画
+  - value: lineart
+    label:
+      en_US: Line drawing
+      zh_Hans: 线条画
+  - value: animated
+    label:
+      en_US: Animated
+      zh_Hans: 动图
+  - value: face
+    label:
+      en_US: Face
+      zh_Hans: 人脸
+- name: license
+  type: select
+  required: false
+  label:
+    en_US: License
+    zh_Hans: 许可
+  human_description:
+    en_US: Usage rights as Google reads them.
+    zh_Hans: Google 识别的使用许可。
+  llm_description: Usage rights as Google reads them. Leave out for any.
+  form: llm
+  options:
+  - value: any
+    label:
+      en_US: Any
+      zh_Hans: 不限
+  - value: creative_commons
+    label:
+      en_US: Creative Commons
+      zh_Hans: 知识共享
+  - value: commercial
+    label:
+      en_US: Commercial and other
+      zh_Hans: 商业及其他
+- name: pages
+  type: number
+  required: false
+  label:
+    en_US: Pages
+    zh_Hans: 页数
+  human_description:
+    en_US: Pages 1 to N in one call, about 100 pictures each. Each page costs 2 credits.
+    zh_Hans: 一次获取第 1 到第 N 页，每页约 100 张图片。每页消耗 2 积分。
+  form: form
+  default: 1
+  min: 1
+  max: 10
+- name: output
+  type: select
+  required: false
+  label:
+    en_US: Output
+    zh_Hans: 输出格式
+  human_description:
+    en_US: Markdown gives text for a model to read. JSON gives every field in json, and the list of pictures in results, ready for an Iteration node.
+    zh_Hans: Markdown 输出供模型阅读的文本。JSON 在 json 中给出全部字段，并在 results 中给出图片列表，可直接接入迭代节点。
+  form: form
+  default: markdown
+  options:
+  - value: markdown
+    label:
+      en_US: Markdown
+      zh_Hans: Markdown
+  - value: json
+    label:
+      en_US: JSON
+      zh_Hans: JSON
+output_schema:
+  type: object
+  properties:
+    results:
+      type: array
+      items:
+        type: object
+      description: The pictures as a list, with Output set to JSON.
+extra:
+  python:
+    source: tools/google_images.py

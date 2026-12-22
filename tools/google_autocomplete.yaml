@@ -1,0 +1,76 @@
+identity:
+  name: google_autocomplete
+  author: serpbit
+  label:
+    en_US: Google Autocomplete
+    zh_Hans: Google 自动补全
+description:
+  human:
+    en_US: Google's search-box suggestions for a phrase. 1 credit.
+    zh_Hans: Google 搜索框对某个词组的联想建议。1 积分。
+  llm: Returns Google's search-box suggestions for a phrase. Use it to see what people search for around a topic or to widen a keyword list. It returns no web pages.
+parameters:
+- name: query
+  type: string
+  required: true
+  label:
+    en_US: Query
+    zh_Hans: 搜索词
+  human_description:
+    en_US: The phrase as typed into the search box.
+    zh_Hans: 在搜索框中输入的词组。
+  llm_description: The phrase as typed into the search box.
+  form: llm
+- name: country
+  type: string
+  required: false
+  label:
+    en_US: Country
+    zh_Hans: 国家
+  human_description:
+    en_US: 'Two-letter country code the results are for: us, gb, de. Default us.'
+    zh_Hans: 结果所属国家的两位代码：us、gb、de。默认 us。
+  llm_description: Two-letter country code the results are for, e.g. us, gb, de. Leave out for us.
+  form: llm
+- name: language
+  type: string
+  required: false
+  label:
+    en_US: Language
+    zh_Hans: 语言
+  human_description:
+    en_US: 'Google''s interface language: en, de, ja. Default en.'
+    zh_Hans: Google 界面语言：en、de、zh-CN。默认 en。
+  llm_description: Google's interface language, e.g. en, de, ja. Leave out for en.
+  form: llm
+- name: output
+  type: select
+  required: false
+  label:
+    en_US: Output
+    zh_Hans: 输出格式
+  human_description:
+    en_US: Markdown gives text for a model to read. JSON gives every field in json, and the list of suggestions in results, ready for an Iteration node.
+    zh_Hans: Markdown 输出供模型阅读的文本。JSON 在 json 中给出全部字段，并在 results 中给出建议列表，可直接接入迭代节点。
+  form: form
+  default: markdown
+  options:
+  - value: markdown
+    label:
+      en_US: Markdown
+      zh_Hans: Markdown
+  - value: json
+    label:
+      en_US: JSON
+      zh_Hans: JSON
+output_schema:
+  type: object
+  properties:
+    results:
+      type: array
+      items:
+        type: object
+      description: The suggestions as a list, with Output set to JSON.
+extra:
+  python:
+    source: tools/google_autocomplete.py

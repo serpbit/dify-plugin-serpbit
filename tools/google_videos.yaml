@@ -1,0 +1,153 @@
+identity:
+  name: google_videos
+  author: serpbit
+  label:
+    en_US: Google Videos
+    zh_Hans: Google 视频
+description:
+  human:
+    en_US: Videos from Google's Videos tab with link, length, platform, channel and date. 1 credit a page.
+    zh_Hans: Google 视频标签页中的视频，包含链接、时长、平台、频道和日期。每页 1 积分。
+  llm: Searches Google's Videos tab and returns videos from YouTube, TikTok and other sites, each with its link, length, channel and date. Use it when the answer is a video.
+parameters:
+- name: query
+  type: string
+  required: true
+  label:
+    en_US: Query
+    zh_Hans: 搜索词
+  human_description:
+    en_US: The search query, as typed into Google.
+    zh_Hans: 搜索词，与在 Google 中输入的一样。
+  llm_description: 'The search query, as typed into Google. Operators such as site: and quotes work.'
+  form: llm
+- name: country
+  type: string
+  required: false
+  label:
+    en_US: Country
+    zh_Hans: 国家
+  human_description:
+    en_US: 'Two-letter country code the results are for: us, gb, de. Default us.'
+    zh_Hans: 结果所属国家的两位代码：us、gb、de。默认 us。
+  llm_description: Two-letter country code the results are for, e.g. us, gb, de. Leave out for us.
+  form: llm
+- name: language
+  type: string
+  required: false
+  label:
+    en_US: Language
+    zh_Hans: 语言
+  human_description:
+    en_US: 'Google''s interface language: en, de, ja. Default en.'
+    zh_Hans: Google 界面语言：en、de、zh-CN。默认 en。
+  llm_description: Google's interface language, e.g. en, de, ja. Leave out for en.
+  form: llm
+- name: time_range
+  type: select
+  required: false
+  label:
+    en_US: Time range
+    zh_Hans: 时间范围
+  human_description:
+    en_US: Only results from this period.
+    zh_Hans: 只要这段时间内的结果。
+  llm_description: Only results from the past hour, day, week, month or year. Leave out for any time.
+  form: llm
+  options:
+  - value: any
+    label:
+      en_US: Any time
+      zh_Hans: 不限
+  - value: hour
+    label:
+      en_US: Past hour
+      zh_Hans: 过去一小时
+  - value: day
+    label:
+      en_US: Past day
+      zh_Hans: 过去一天
+  - value: week
+    label:
+      en_US: Past week
+      zh_Hans: 过去一周
+  - value: month
+    label:
+      en_US: Past month
+      zh_Hans: 过去一个月
+  - value: year
+    label:
+      en_US: Past year
+      zh_Hans: 过去一年
+- name: duration
+  type: select
+  required: false
+  label:
+    en_US: Length
+    zh_Hans: 时长
+  human_description:
+    en_US: Only videos of this length.
+    zh_Hans: 只要此时长的视频。
+  llm_description: Only videos of this length. Leave out for any.
+  form: llm
+  options:
+  - value: any
+    label:
+      en_US: Any
+      zh_Hans: 不限
+  - value: short
+    label:
+      en_US: Under 4 minutes
+      zh_Hans: 4 分钟以内
+  - value: medium
+    label:
+      en_US: 4 to 20 minutes
+      zh_Hans: 4 到 20 分钟
+  - value: long
+    label:
+      en_US: Over 20 minutes
+      zh_Hans: 20 分钟以上
+- name: pages
+  type: number
+  required: false
+  label:
+    en_US: Pages
+    zh_Hans: 页数
+  human_description:
+    en_US: Pages 1 to N in one call, ten videos each. Each page costs 1 credit.
+    zh_Hans: 一次获取第 1 到第 N 页，每页10 个视频。每页消耗 1 积分。
+  form: form
+  default: 1
+  min: 1
+  max: 10
+- name: output
+  type: select
+  required: false
+  label:
+    en_US: Output
+    zh_Hans: 输出格式
+  human_description:
+    en_US: Markdown gives text for a model to read. JSON gives every field in json, and the list of videos in results, ready for an Iteration node.
+    zh_Hans: Markdown 输出供模型阅读的文本。JSON 在 json 中给出全部字段，并在 results 中给出视频列表，可直接接入迭代节点。
+  form: form
+  default: markdown
+  options:
+  - value: markdown
+    label:
+      en_US: Markdown
+      zh_Hans: Markdown
+  - value: json
+    label:
+      en_US: JSON
+      zh_Hans: JSON
+output_schema:
+  type: object
+  properties:
+    results:
+      type: array
+      items:
+        type: object
+      description: The videos as a list, with Output set to JSON.
+extra:
+  python:
+    source: tools/google_videos.py

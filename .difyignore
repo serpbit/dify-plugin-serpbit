@@ -1,0 +1,16 @@
+.git/
+.github/
+.gitignore
+.difyignore
+tests/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.env
+.env.*
+*.difypkg
+.DS_Store
+Thumbs.db
+working/

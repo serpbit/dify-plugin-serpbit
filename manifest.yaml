@@ -1,0 +1,42 @@
+version: 0.1.0
+type: plugin
+author: serpbit
+name: serpbit
+label:
+  en_US: Serpbit Google Search
+  zh_Hans: Serpbit Google 搜索
+  ja_JP: Serpbit Google 検索
+description:
+  en_US: Google Search, News, AI Mode, Shopping, Maps, Images, Videos and Autocomplete as tools. Markdown for agents, JSON lists for workflows. 1,000 free credits a month.
+  zh_Hans: 将 Google 搜索、新闻、AI 模式、购物、地图、图片、视频和自动补全作为工具使用。为智能体输出 Markdown，为工作流输出 JSON 列表。每月 1,000 免费积分。
+  ja_JP: Google 検索、ニュース、AI モード、ショッピング、マップ、画像、動画、オートコンプリートをツールとして利用できます。エージェントには Markdown、ワークフローには JSON リストを返します。毎月 1,000 クレジット無料。
+icon: icon.svg
+icon_dark: icon-dark.svg
+created_at: "2026-12-22T00:00:00Z"
+privacy: PRIVACY.md
+repo: https://github.com/serpbit/dify-plugin-serpbit
+contact: support@serpbit.com
+resource:
+  memory: 268435456
+  permission:
+    tool:
+      enabled: true
+plugins:
+  tools:
+  - provider/serpbit.yaml
+meta:
+  version: 0.0.1
+  minimum_dify_version: 1.17.1
+  arch:
+  - amd64
+  - arm64
+  runner:
+    language: python
+    version: '3.12'
+    entrypoint: main
+tags:
+- search
+- news
+network:
+  domains:
+  - api.serpbit.com

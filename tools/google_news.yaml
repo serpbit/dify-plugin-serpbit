@@ -1,0 +1,208 @@
+identity:
+  name: google_news
+  author: serpbit
+  label:
+    en_US: Google News
+    zh_Hans: Google 新闻
+description:
+  human:
+    en_US: Articles from Google's News tab with publisher, date and snippet. Can also read the text of the first articles. 1 credit a page.
+    zh_Hans: Google 新闻标签页中的文章，包含媒体、日期和摘要，还可读取前几篇文章的正文。每页 1 积分。
+  llm: Searches Google News and returns articles with publisher, date, link and snippet. Use it for news and recent events. For the web at large use google_search.
+parameters:
+- name: query
+  type: string
+  required: true
+  label:
+    en_US: Query
+    zh_Hans: 搜索词
+  human_description:
+    en_US: The search query, as typed into Google.
+    zh_Hans: 搜索词，与在 Google 中输入的一样。
+  llm_description: 'The search query, as typed into Google. Operators such as site: and quotes work.'
+  form: llm
+- name: country
+  type: string
+  required: false
+  label:
+    en_US: Country
+    zh_Hans: 国家
+  human_description:
+    en_US: 'Two-letter country code the results are for: us, gb, de. Default us.'
+    zh_Hans: 结果所属国家的两位代码：us、gb、de。默认 us。
+  llm_description: Two-letter country code the results are for, e.g. us, gb, de. Leave out for us.
+  form: llm
+- name: language
+  type: string
+  required: false
+  label:
+    en_US: Language
+    zh_Hans: 语言
+  human_description:
+    en_US: 'Google''s interface language: en, de, ja. Default en.'
+    zh_Hans: Google 界面语言：en、de、zh-CN。默认 en。
+  llm_description: Google's interface language, e.g. en, de, ja. Leave out for en.
+  form: llm
+- name: time_range
+  type: select
+  required: false
+  label:
+    en_US: Time range
+    zh_Hans: 时间范围
+  human_description:
+    en_US: Only results from this period.
+    zh_Hans: 只要这段时间内的结果。
+  llm_description: Only results from the past hour, day, week, month or year. Leave out for any time.
+  form: llm
+  options:
+  - value: any
+    label:
+      en_US: Any time
+      zh_Hans: 不限
+  - value: hour
+    label:
+      en_US: Past hour
+      zh_Hans: 过去一小时
+  - value: day
+    label:
+      en_US: Past day
+      zh_Hans: 过去一天
+  - value: week
+    label:
+      en_US: Past week
+      zh_Hans: 过去一周
+  - value: month
+    label:
+      en_US: Past month
+      zh_Hans: 过去一个月
+  - value: year
+    label:
+      en_US: Past year
+      zh_Hans: 过去一年
+- name: sort
+  type: select
+  required: false
+  label:
+    en_US: Sort
+    zh_Hans: 排序
+  human_description:
+    en_US: Relevance, or the newest first.
+    zh_Hans: 按相关度或按最新排序。
+  llm_description: date puts the newest first. Leave out for relevance.
+  form: llm
+  options:
+  - value: any
+    label:
+      en_US: Any
+      zh_Hans: 不限
+  - value: relevance
+    label:
+      en_US: Relevance
+      zh_Hans: 相关度
+  - value: date
+    label:
+      en_US: Newest first
+      zh_Hans: 最新优先
+- name: start
+  type: number
+  required: false
+  label:
+    en_US: Start
+    zh_Hans: 起始位置
+  human_description:
+    en_US: 'One later page by itself: 10 is page 2, 20 is page 3. Pages is not used then.'
+    zh_Hans: 只取后面的某一页：10 为第 2 页，20 为第 3 页。此时不使用“页数”。
+  llm_description: 'For a later page: 10 is page 2, 20 is page 3. Leave out for the first page.'
+  form: llm
+  min: 0
+  max: 190
+- name: pages
+  type: number
+  required: false
+  label:
+    en_US: Pages
+    zh_Hans: 页数
+  human_description:
+    en_US: Pages 1 to N in one call, about ten articles each. Each page costs 1 credit.
+    zh_Hans: 一次获取第 1 到第 N 页，每页约 10 篇文章。每页消耗 1 积分。
+  form: form
+  default: 1
+  min: 1
+  max: 10
+- name: read_pages
+  type: number
+  required: false
+  label:
+    en_US: Read the first articles
+    zh_Hans: 读取前几篇文章
+  human_description:
+    en_US: Also open the first N articles and add their main text. 1 credit for each one read, none for one that could not be read.
+    zh_Hans: 同时打开前 N 篇文章并附上正文。每读取一篇消耗 1 积分，读取失败不收费。
+  form: form
+  default: 0
+  min: 0
+  max: 10
+- name: page_text_length
+  type: number
+  required: false
+  label:
+    en_US: Text length
+    zh_Hans: 正文长度
+  human_description:
+    en_US: The most characters of each text that is read, 500 to 100000.
+    zh_Hans: 每篇正文的最大字符数，500 到 100000。
+  form: form
+  default: 6000
+  min: 500
+  max: 100000
+- name: device
+  type: select
+  required: false
+  label:
+    en_US: Device
+    zh_Hans: 设备
+  human_description:
+    en_US: Whose results page to read. On the phone's page most links are the sites' own addresses. On the desktop page most go through Google's redirect; Resolve Links turns them into addresses.
+    zh_Hans: 读取哪种设备的结果页。手机版的大多数链接是网站本身的地址；桌面版的大多数链接会经过 Google 跳转，可用“解析链接”工具转换。
+  form: form
+  default: mobile
+  options:
+  - value: mobile
+    label:
+      en_US: Phone
+      zh_Hans: 手机
+  - value: desktop
+    label:
+      en_US: Desktop
+      zh_Hans: 桌面
+- name: output
+  type: select
+  required: false
+  label:
+    en_US: Output
+    zh_Hans: 输出格式
+  human_description:
+    en_US: Markdown gives text for a model to read. JSON gives every field in json, and the list of articles in results, ready for an Iteration node.
+    zh_Hans: Markdown 输出供模型阅读的文本。JSON 在 json 中给出全部字段，并在 results 中给出新闻列表，可直接接入迭代节点。
+  form: form
+  default: markdown
+  options:
+  - value: markdown
+    label:
+      en_US: Markdown
+      zh_Hans: Markdown
+  - value: json
+    label:
+      en_US: JSON
+      zh_Hans: JSON
+output_schema:
+  type: object
+  properties:
+    results:
+      type: array
+      items:
+        type: object
+      description: The articles as a list, with Output set to JSON.
+extra:
+  python:
+    source: tools/google_news.py

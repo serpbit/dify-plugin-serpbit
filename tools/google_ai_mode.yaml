@@ -1,0 +1,87 @@
+identity:
+  name: google_ai_mode
+  author: serpbit
+  label:
+    en_US: Google AI Mode
+    zh_Hans: Google AI 模式
+description:
+  human:
+    en_US: Google AI Mode's written answer to a question, with the sources it cites. Takes 5 to 60 seconds. 2 credits an answer.
+    zh_Hans: Google AI 模式对问题给出的回答及其引用来源。耗时 5 到 60 秒。每个回答 2 积分。
+  llm: Asks Google's AI Mode a question and returns its written answer with the sources it cites. Use it for a synthesized answer, or to see which sites and brands Google's AI names. Takes 5 to 60 seconds. For the results page itself use google_search, which is faster.
+parameters:
+- name: query
+  type: string
+  required: true
+  label:
+    en_US: Query
+    zh_Hans: 搜索词
+  human_description:
+    en_US: The question for AI Mode.
+    zh_Hans: 向 AI 模式提出的问题。
+  llm_description: The question to ask, as a full sentence.
+  form: llm
+- name: country
+  type: string
+  required: false
+  label:
+    en_US: Country
+    zh_Hans: 国家
+  human_description:
+    en_US: 'Two-letter country code the results are for: us, gb, de. Default us.'
+    zh_Hans: 结果所属国家的两位代码：us、gb、de。默认 us。
+  llm_description: Two-letter country code the results are for, e.g. us, gb, de. Leave out for us.
+  form: llm
+- name: language
+  type: string
+  required: false
+  label:
+    en_US: Language
+    zh_Hans: 语言
+  human_description:
+    en_US: 'Google''s interface language: en, de, ja. Default en.'
+    zh_Hans: Google 界面语言：en、de、zh-CN。默认 en。
+  llm_description: Google's interface language, e.g. en, de, ja. Leave out for en.
+  form: llm
+- name: location
+  type: string
+  required: false
+  label:
+    en_US: Location
+    zh_Hans: 地点
+  human_description:
+    en_US: 'A place by Google''s full name, down to a ZIP code: Austin,Texas,United States.'
+    zh_Hans: Google 使用的完整地名，可精确到邮编：Austin,Texas,United States。
+  llm_description: 'A place by Google''s full name, with commas and no spaces after them: Austin,Texas,United States. Use it when the results depend on where the searcher is.'
+  form: llm
+- name: output
+  type: select
+  required: false
+  label:
+    en_US: Output
+    zh_Hans: 输出格式
+  human_description:
+    en_US: Markdown gives text for a model to read. JSON gives every field in json, and the list of sources in results, ready for an Iteration node.
+    zh_Hans: Markdown 输出供模型阅读的文本。JSON 在 json 中给出全部字段，并在 results 中给出来源列表，可直接接入迭代节点。
+  form: form
+  default: markdown
+  options:
+  - value: markdown
+    label:
+      en_US: Markdown
+      zh_Hans: Markdown
+  - value: json
+    label:
+      en_US: JSON
+      zh_Hans: JSON
+output_schema:
+  type: object
+  properties:
+    results:
+      type: array
+      items:
+        type: object
+      description: The sources as a list, with Output set to JSON.
+extra:
+  python:
+    source: tools/google_ai_mode.py

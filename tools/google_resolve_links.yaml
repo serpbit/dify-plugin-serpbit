@@ -1,0 +1,54 @@
+identity:
+  name: google_resolve_links
+  author: serpbit
+  label:
+    en_US: Resolve Links
+    zh_Hans: 解析链接
+description:
+  human:
+    en_US: The sites' own addresses for the links that an answer left on Google's redirect. Takes 20 to 170 seconds. Free.
+    zh_Hans: 将结果中仍经过 Google 跳转的链接转换为网站本身的地址。耗时 20 到 170 秒。免费。
+  llm: Returns the sites' own addresses for links that go through Google's redirect (their path is /goto) in an answer of google_search, google_news or google_ai_mode. Takes the request_id that the answer ends with. Takes 20 to 170 seconds. Use it only when you need to open or cite those links.
+parameters:
+- name: request_id
+  type: string
+  required: true
+  label:
+    en_US: Request ID
+    zh_Hans: 请求 ID
+  human_description:
+    en_US: The request_id of a Google Search, News or AI Mode answer from the last 24 hours.
+    zh_Hans: 最近 24 小时内 Google 搜索、新闻或 AI 模式结果的 request_id。
+  llm_description: The request_id of the answer whose links to resolve.
+  form: llm
+- name: output
+  type: select
+  required: false
+  label:
+    en_US: Output
+    zh_Hans: 输出格式
+  human_description:
+    en_US: Markdown gives text for a model to read. JSON gives every field in json, and the list of links in results, ready for an Iteration node.
+    zh_Hans: Markdown 输出供模型阅读的文本。JSON 在 json 中给出全部字段，并在 results 中给出链接列表，可直接接入迭代节点。
+  form: form
+  default: markdown
+  options:
+  - value: markdown
+    label:
+      en_US: Markdown
+      zh_Hans: Markdown
+  - value: json
+    label:
+      en_US: JSON
+      zh_Hans: JSON
+output_schema:
+  type: object
+  properties:
+    results:
+      type: array
+      items:
+        type: object
+      description: The links as a list, with Output set to JSON.
+extra:
+  python:
+    source: tools/google_resolve_links.py

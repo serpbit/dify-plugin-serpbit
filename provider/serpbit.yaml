@@ -1,0 +1,44 @@
+identity:
+  author: serpbit
+  name: serpbit
+  label:
+    en_US: Serpbit Google Search
+    zh_Hans: Serpbit Google 搜索
+    ja_JP: Serpbit Google 検索
+  description:
+    en_US: Google Search, News, AI Mode, Shopping, Maps, Images, Videos and Autocomplete as tools. Markdown for agents, JSON lists for workflows. 1,000 free credits a month.
+    zh_Hans: 将 Google 搜索、新闻、AI 模式、购物、地图、图片、视频和自动补全作为工具使用。为智能体输出 Markdown，为工作流输出 JSON 列表。每月 1,000 免费积分。
+    ja_JP: Google 検索、ニュース、AI モード、ショッピング、マップ、画像、動画、オートコンプリートをツールとして利用できます。エージェントには Markdown、ワークフローには JSON リストを返します。毎月 1,000 クレジット無料。
+  icon: icon.svg
+  icon_dark: icon-dark.svg
+  tags:
+  - search
+  - news
+credentials_for_provider:
+  api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: Serpbit API key
+      zh_Hans: Serpbit API 密钥
+    placeholder:
+      en_US: sb_live_...
+      zh_Hans: sb_live_...
+    help:
+      en_US: Create a key. 1,000 credits a month are free, no card needed.
+      zh_Hans: 创建密钥。每月 1,000 免费积分，无需银行卡。
+    url: https://app.serpbit.com/keys?ref=dify
+tools:
+- tools/google_search.yaml
+- tools/google_news.yaml
+- tools/google_ai_mode.yaml
+- tools/google_shopping.yaml
+- tools/google_shopping_product.yaml
+- tools/google_maps.yaml
+- tools/google_images.yaml
+- tools/google_videos.yaml
+- tools/google_autocomplete.yaml
+- tools/google_resolve_links.yaml
+extra:
+  python:
+    source: provider/serpbit.py

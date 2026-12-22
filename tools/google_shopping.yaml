@@ -1,0 +1,100 @@
+identity:
+  name: google_shopping
+  author: serpbit
+  label:
+    en_US: Google Shopping
+    zh_Hans: Google 购物
+description:
+  human:
+    en_US: Products from Google's Shopping tab with price, old price, store, rating, delivery and product ID. 2 credits a page.
+    zh_Hans: Google 购物标签页中的商品，包含价格、原价、商店、评分、配送和商品 ID。每页 2 积分。
+  llm: Searches Google Shopping and returns products with price, store, rating, reviews, delivery and a product_id. Use it to find products and compare prices. For every store's offer on one product, pass its product_id to google_shopping_product.
+parameters:
+- name: query
+  type: string
+  required: true
+  label:
+    en_US: Query
+    zh_Hans: 搜索词
+  human_description:
+    en_US: The search query, as typed into Google.
+    zh_Hans: 搜索词，与在 Google 中输入的一样。
+  llm_description: 'The search query, as typed into Google. Operators such as site: and quotes work.'
+  form: llm
+- name: country
+  type: string
+  required: false
+  label:
+    en_US: Country
+    zh_Hans: 国家
+  human_description:
+    en_US: 'Two-letter country code the results are for: us, gb, de. Default us.'
+    zh_Hans: 结果所属国家的两位代码：us、gb、de。默认 us。
+  llm_description: Two-letter country code the results are for, e.g. us, gb, de. Leave out for us.
+  form: llm
+- name: language
+  type: string
+  required: false
+  label:
+    en_US: Language
+    zh_Hans: 语言
+  human_description:
+    en_US: 'Google''s interface language: en, de, ja. Default en.'
+    zh_Hans: Google 界面语言：en、de、zh-CN。默认 en。
+  llm_description: Google's interface language, e.g. en, de, ja. Leave out for en.
+  form: llm
+- name: location
+  type: string
+  required: false
+  label:
+    en_US: Location
+    zh_Hans: 地点
+  human_description:
+    en_US: 'A place by Google''s full name, down to a ZIP code: Austin,Texas,United States.'
+    zh_Hans: Google 使用的完整地名，可精确到邮编：Austin,Texas,United States。
+  llm_description: 'A place by Google''s full name, with commas and no spaces after them: Austin,Texas,United States. Use it when the results depend on where the searcher is.'
+  form: llm
+- name: pages
+  type: number
+  required: false
+  label:
+    en_US: Pages
+    zh_Hans: 页数
+  human_description:
+    en_US: Pages 1 to N in one call, about 40 products each. Each page costs 2 credits.
+    zh_Hans: 一次获取第 1 到第 N 页，每页约 40 件商品。每页消耗 2 积分。
+  form: form
+  default: 1
+  min: 1
+  max: 10
+- name: output
+  type: select
+  required: false
+  label:
+    en_US: Output
+    zh_Hans: 输出格式
+  human_description:
+    en_US: Markdown gives text for a model to read. JSON gives every field in json, and the list of products in results, ready for an Iteration node.
+    zh_Hans: Markdown 输出供模型阅读的文本。JSON 在 json 中给出全部字段，并在 results 中给出商品列表，可直接接入迭代节点。
+  form: form
+  default: markdown
+  options:
+  - value: markdown
+    label:
+      en_US: Markdown
+      zh_Hans: Markdown
+  - value: json
+    label:
+      en_US: JSON
+      zh_Hans: JSON
+output_schema:
+  type: object
+  properties:
+    results:
+      type: array
+      items:
+        type: object
+      description: The products as a list, with Output set to JSON.
+extra:
+  python:
+    source: tools/google_shopping.py

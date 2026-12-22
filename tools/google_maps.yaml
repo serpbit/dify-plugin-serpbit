@@ -1,0 +1,113 @@
+identity:
+  name: google_maps
+  author: serpbit
+  label:
+    en_US: Google Maps
+    zh_Hans: Google 地图
+description:
+  human:
+    en_US: Places from Google Maps with type, rating, reviews, address, phone, website, hours and coordinates. 1 credit a page.
+    zh_Hans: Google 地图中的地点，包含类型、评分、评论数、地址、电话、网站、营业时间和坐标。每页 1 积分。
+  llm: 'Searches Google Maps and returns places with type, rating, reviews, address, phone, website, hours and coordinates. Use it to find businesses or places of a kind in an area. Put the kind of place in query and the area in location, or name both in query: dentists in Austin.'
+parameters:
+- name: query
+  type: string
+  required: true
+  label:
+    en_US: Query
+    zh_Hans: 搜索词
+  human_description:
+    en_US: What to find, such as dentists in Austin.
+    zh_Hans: 要查找的内容，例如 dentists in Austin。
+  llm_description: 'The kind of place, with the area unless location gives it: dentists in Austin.'
+  form: llm
+- name: country
+  type: string
+  required: false
+  label:
+    en_US: Country
+    zh_Hans: 国家
+  human_description:
+    en_US: 'Two-letter country code the results are for: us, gb, de. Default us.'
+    zh_Hans: 结果所属国家的两位代码：us、gb、de。默认 us。
+  llm_description: Two-letter country code the results are for, e.g. us, gb, de. Leave out for us.
+  form: llm
+- name: language
+  type: string
+  required: false
+  label:
+    en_US: Language
+    zh_Hans: 语言
+  human_description:
+    en_US: 'Google''s interface language: en, de, ja. Default en.'
+    zh_Hans: Google 界面语言：en、de、zh-CN。默认 en。
+  llm_description: Google's interface language, e.g. en, de, ja. Leave out for en.
+  form: llm
+- name: location
+  type: string
+  required: false
+  label:
+    en_US: Location
+    zh_Hans: 地点
+  human_description:
+    en_US: 'A place by Google''s full name, down to a ZIP code: Austin,Texas,United States.'
+    zh_Hans: Google 使用的完整地名，可精确到邮编：Austin,Texas,United States。
+  llm_description: 'A place by Google''s full name, with commas and no spaces after them: Austin,Texas,United States. Use it when the results depend on where the searcher is.'
+  form: llm
+- name: start
+  type: number
+  required: false
+  label:
+    en_US: Start
+    zh_Hans: 起始位置
+  human_description:
+    en_US: 'One later page by itself: 20 is page 2, 40 is page 3. Pages is not used then.'
+    zh_Hans: 只取后面的某一页：20 为第 2 页，40 为第 3 页。此时不使用“页数”。
+  llm_description: 'For a later page: 20 is page 2, 40 is page 3. Leave out for the first page.'
+  form: llm
+  min: 0
+  max: 180
+- name: pages
+  type: number
+  required: false
+  label:
+    en_US: Pages
+    zh_Hans: 页数
+  human_description:
+    en_US: Pages 1 to N in one call, 20 places each. Each page costs 1 credit.
+    zh_Hans: 一次获取第 1 到第 N 页，每页20 个地点。每页消耗 1 积分。
+  form: form
+  default: 1
+  min: 1
+  max: 10
+- name: output
+  type: select
+  required: false
+  label:
+    en_US: Output
+    zh_Hans: 输出格式
+  human_description:
+    en_US: Markdown gives text for a model to read. JSON gives every field in json, and the list of places in results, ready for an Iteration node.
+    zh_Hans: Markdown 输出供模型阅读的文本。JSON 在 json 中给出全部字段，并在 results 中给出地点列表，可直接接入迭代节点。
+  form: form
+  default: markdown
+  options:
+  - value: markdown
+    label:
+      en_US: Markdown
+      zh_Hans: Markdown
+  - value: json
+    label:
+      en_US: JSON
+      zh_Hans: JSON
+output_schema:
+  type: object
+  properties:
+    results:
+      type: array
+      items:
+        type: object
+      description: The places as a list, with Output set to JSON.
+extra:
+  python:
+    source: tools/google_maps.py

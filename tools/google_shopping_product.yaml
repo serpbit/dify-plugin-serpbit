@@ -1,0 +1,67 @@
+identity:
+  name: google_shopping_product
+  author: serpbit
+  label:
+    en_US: Google Shopping Product
+    zh_Hans: Google 购物商品
+description:
+  human:
+    en_US: 'Every US store''s offer for one product: price, delivery, total, stock and link. 1 credit.'
+    zh_Hans: 一件商品在美国各商店的报价：价格、运费、总价、库存和链接。1 积分。
+  llm: 'Returns one product and the offers of the stores that sell it: price, delivery cost, total, stock, link and the store''s rating. Needs a product_id from google_shopping. US stores only.'
+parameters:
+- name: product_id
+  type: string
+  required: true
+  label:
+    en_US: Product ID
+    zh_Hans: 商品 ID
+  human_description:
+    en_US: The product_id of a product from Google Shopping.
+    zh_Hans: Google 购物返回的 product_id。
+  llm_description: The product_id of a product that google_shopping returned.
+  form: llm
+- name: more_stores
+  type: number
+  required: false
+  label:
+    en_US: More stores
+    zh_Hans: 更多商店
+  human_description:
+    en_US: How many times to press Google's More stores. Each press adds up to ten stores.
+    zh_Hans: 点击 Google“更多商店”的次数，每次最多增加十家商店。
+  form: form
+  default: 3
+  min: 0
+  max: 15
+- name: output
+  type: select
+  required: false
+  label:
+    en_US: Output
+    zh_Hans: 输出格式
+  human_description:
+    en_US: Markdown gives text for a model to read. JSON gives every field in json, and the list of offers in results, ready for an Iteration node.
+    zh_Hans: Markdown 输出供模型阅读的文本。JSON 在 json 中给出全部字段，并在 results 中给出报价列表，可直接接入迭代节点。
+  form: form
+  default: markdown
+  options:
+  - value: markdown
+    label:
+      en_US: Markdown
+      zh_Hans: Markdown
+  - value: json
+    label:
+      en_US: JSON
+      zh_Hans: JSON
+output_schema:
+  type: object
+  properties:
+    results:
+      type: array
+      items:
+        type: object
+      description: The offers as a list, with Output set to JSON.
+extra:
+  python:
+    source: tools/google_shopping_product.py

@@ -1,0 +1,195 @@
+identity:
+  name: google_search
+  author: serpbit
+  label:
+    en_US: Google Search
+    zh_Hans: Google 搜索
+description:
+  human:
+    en_US: 'Google''s results page: results with links and snippets, the AI Overview, People also ask, top stories, the knowledge panel and ads. Can also read the text of the first results'' pages. 1 credit a page.'
+    zh_Hans: Google 搜索结果页：结果链接与摘要、AI 概览、相关问题、热门新闻、知识面板和广告，还可读取前几个结果页面的正文。每页 1 积分。
+  llm: 'Searches Google and returns the results page: results with title, link and snippet, the AI Overview when the page has one, People also ask, top stories, the knowledge panel and related searches. The tool for general questions about the web. For one kind of result use google_news, google_shopping, google_maps, google_images or google_videos; for Google''s own written answer use google_ai_mode.'
+parameters:
+- name: query
+  type: string
+  required: true
+  label:
+    en_US: Query
+    zh_Hans: 搜索词
+  human_description:
+    en_US: The search query, as typed into Google.
+    zh_Hans: 搜索词，与在 Google 中输入的一样。
+  llm_description: 'The search query, as typed into Google. Operators such as site: and quotes work.'
+  form: llm
+- name: country
+  type: string
+  required: false
+  label:
+    en_US: Country
+    zh_Hans: 国家
+  human_description:
+    en_US: 'Two-letter country code the results are for: us, gb, de. Default us.'
+    zh_Hans: 结果所属国家的两位代码：us、gb、de。默认 us。
+  llm_description: Two-letter country code the results are for, e.g. us, gb, de. Leave out for us.
+  form: llm
+- name: language
+  type: string
+  required: false
+  label:
+    en_US: Language
+    zh_Hans: 语言
+  human_description:
+    en_US: 'Google''s interface language: en, de, ja. Default en.'
+    zh_Hans: Google 界面语言：en、de、zh-CN。默认 en。
+  llm_description: Google's interface language, e.g. en, de, ja. Leave out for en.
+  form: llm
+- name: location
+  type: string
+  required: false
+  label:
+    en_US: Location
+    zh_Hans: 地点
+  human_description:
+    en_US: 'A place by Google''s full name, down to a ZIP code: Austin,Texas,United States.'
+    zh_Hans: Google 使用的完整地名，可精确到邮编：Austin,Texas,United States。
+  llm_description: 'A place by Google''s full name, with commas and no spaces after them: Austin,Texas,United States. Use it when the results depend on where the searcher is.'
+  form: llm
+- name: time_range
+  type: select
+  required: false
+  label:
+    en_US: Time range
+    zh_Hans: 时间范围
+  human_description:
+    en_US: Only results from this period.
+    zh_Hans: 只要这段时间内的结果。
+  llm_description: Only results from the past hour, day, week, month or year. Leave out for any time.
+  form: llm
+  options:
+  - value: any
+    label:
+      en_US: Any time
+      zh_Hans: 不限
+  - value: hour
+    label:
+      en_US: Past hour
+      zh_Hans: 过去一小时
+  - value: day
+    label:
+      en_US: Past day
+      zh_Hans: 过去一天
+  - value: week
+    label:
+      en_US: Past week
+      zh_Hans: 过去一周
+  - value: month
+    label:
+      en_US: Past month
+      zh_Hans: 过去一个月
+  - value: year
+    label:
+      en_US: Past year
+      zh_Hans: 过去一年
+- name: start
+  type: number
+  required: false
+  label:
+    en_US: Start
+    zh_Hans: 起始位置
+  human_description:
+    en_US: 'One later page by itself: 10 is page 2, 20 is page 3. Pages is not used then.'
+    zh_Hans: 只取后面的某一页：10 为第 2 页，20 为第 3 页。此时不使用“页数”。
+  llm_description: 'For a later page: 10 is page 2, 20 is page 3. Leave out for the first page.'
+  form: llm
+  min: 0
+  max: 190
+- name: pages
+  type: number
+  required: false
+  label:
+    en_US: Pages
+    zh_Hans: 页数
+  human_description:
+    en_US: Pages 1 to N in one call, about ten results each. Each page costs 1 credit.
+    zh_Hans: 一次获取第 1 到第 N 页，每页约 10 条结果。每页消耗 1 积分。
+  form: form
+  default: 1
+  min: 1
+  max: 10
+- name: read_pages
+  type: number
+  required: false
+  label:
+    en_US: Read the first results
+    zh_Hans: 读取前几个结果
+  human_description:
+    en_US: Also open the first N results and add their main text. 1 credit for each one read, none for one that could not be read.
+    zh_Hans: 同时打开前 N 个结果并附上正文。每读取一个消耗 1 积分，读取失败不收费。
+  form: form
+  default: 0
+  min: 0
+  max: 10
+- name: page_text_length
+  type: number
+  required: false
+  label:
+    en_US: Text length
+    zh_Hans: 正文长度
+  human_description:
+    en_US: The most characters of each text that is read, 500 to 100000.
+    zh_Hans: 每篇正文的最大字符数，500 到 100000。
+  form: form
+  default: 6000
+  min: 500
+  max: 100000
+- name: device
+  type: select
+  required: false
+  label:
+    en_US: Device
+    zh_Hans: 设备
+  human_description:
+    en_US: Whose results page to read. On the phone's page most links are the sites' own addresses. On the desktop page most go through Google's redirect; Resolve Links turns them into addresses.
+    zh_Hans: 读取哪种设备的结果页。手机版的大多数链接是网站本身的地址；桌面版的大多数链接会经过 Google 跳转，可用“解析链接”工具转换。
+  form: form
+  default: mobile
+  options:
+  - value: mobile
+    label:
+      en_US: Phone
+      zh_Hans: 手机
+  - value: desktop
+    label:
+      en_US: Desktop
+      zh_Hans: 桌面
+- name: output
+  type: select
+  required: false
+  label:
+    en_US: Output
+    zh_Hans: 输出格式
+  human_description:
+    en_US: Markdown gives text for a model to read. JSON gives every field in json, and the list of results in results, ready for an Iteration node.
+    zh_Hans: Markdown 输出供模型阅读的文本。JSON 在 json 中给出全部字段，并在 results 中给出搜索结果列表，可直接接入迭代节点。
+  form: form
+  default: markdown
+  options:
+  - value: markdown
+    label:
+      en_US: Markdown
+      zh_Hans: Markdown
+  - value: json
+    label:
+      en_US: JSON
+      zh_Hans: JSON
+output_schema:
+  type: object
+  properties:
+    results:
+      type: array
+      items:
+        type: object
+      description: The results as a list, with Output set to JSON.
+extra:
+  python:
+    source: tools/google_search.py
