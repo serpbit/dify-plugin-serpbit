@@ -29,6 +29,7 @@ PATHS = {
     "google_videos": ("/v1/videos", "videos"),
     "google_autocomplete": ("/v1/autocomplete", "suggestions"),
 }
+BROWSER = {f"browser_{t}" for t in ("fetch", "open", "navigate", "click", "type", "snapshot", "screenshot", "close")}
 
 
 def answer(status=200, body=None, text=None, headers=None):
@@ -84,7 +85,7 @@ def by_type(messages, kind):
 
 def test_every_tool_is_listed_and_has_a_file():
     on_disk = {p.stem for p in (ROOT / "tools").glob("*.yaml")}
-    assert set(TOOLS) == on_disk == {*PATHS, "google_resolve_links"}
+    assert set(TOOLS) == on_disk == {*PATHS, "google_resolve_links", *BROWSER}
     for name, t in TOOLS.items():
         assert t["identity"]["name"] == name
         assert t["extra"]["python"]["source"] == f"tools/{name}.py"
@@ -99,7 +100,7 @@ def test_markdown_is_one_text(serpbit, name):
     method, url, kw = fake.calls[0]
     assert (method, url) == ("GET", "https://api.serpbit.com" + PATHS[name][0])
     assert kw["params"] == {("product_id" if needs == "product_id" else "q"): "42", "output": "md"}
-    assert kw["headers"]["Authorization"] == f"Bearer {KEY}" and kw["headers"]["User-Agent"] == "serpbit-dify/0.1.0"
+    assert kw["headers"]["Authorization"] == f"Bearer {KEY}" and kw["headers"]["User-Agent"] == f"serpbit-dify/{api.VERSION}"
 
 
 @pytest.mark.parametrize("name", PATHS)

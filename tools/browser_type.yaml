@@ -1,0 +1,73 @@
+identity:
+  name: browser_type
+  author: serpbit
+  label:
+    en_US: Browser Type
+    zh_Hans: 浏览器输入
+description:
+  human:
+    en_US: Types text into a field of the page in an open browser session, and presses Enter if asked. Returns the page that follows.
+    zh_Hans: 在已打开的浏览器会话中向页面的输入框输入文本，可选择按下回车，并返回之后的页面。
+  llm: Types text into a field of the page in an open browser session, by its number in the latest page, in place of what the field holds. With submit it then presses Enter. Returns the page that follows with new numbers. Use it for search boxes and forms.
+parameters:
+- name: session_id
+  type: string
+  required: true
+  label:
+    en_US: Session ID
+    zh_Hans: 会话 ID
+  human_description:
+    en_US: The session_id that Browser Open returned.
+    zh_Hans: “打开浏览器”返回的 session_id。
+  llm_description: The session_id that browser_open returned, such as s_0123456789abcdef.
+  form: llm
+- name: ref
+  type: number
+  required: true
+  label:
+    en_US: Element number
+    zh_Hans: 元素编号
+  human_description:
+    en_US: The number of the field in the list of elements that the last browser tool returned.
+    zh_Hans: 上一个浏览器工具返回的元素列表中该输入框的编号。
+  llm_description: The number of the field in the elements of the latest page. Numbers change with every page returned.
+  form: llm
+  min: 1
+- name: text
+  type: string
+  required: true
+  label:
+    en_US: Text
+    zh_Hans: 文本
+  human_description:
+    en_US: What to type. It replaces what the field holds.
+    zh_Hans: 要输入的内容，将替换输入框中的原有内容。
+  llm_description: What to type. It replaces what the field holds.
+  form: llm
+- name: submit
+  type: boolean
+  required: false
+  label:
+    en_US: Press Enter
+    zh_Hans: 按下回车
+  human_description:
+    en_US: Press Enter after typing.
+    zh_Hans: 输入后按下回车。
+  llm_description: True to press Enter after typing, for example to run a search.
+  form: llm
+- name: page_text_length
+  type: number
+  required: false
+  label:
+    en_US: Text length
+    zh_Hans: 正文长度
+  human_description:
+    en_US: The most characters of the page's text, 500 to 100000.
+    zh_Hans: 页面正文的最大字符数，500 到 100000。
+  form: form
+  default: 6000
+  min: 500
+  max: 100000
+extra:
+  python:
+    source: tools/browser_type.py

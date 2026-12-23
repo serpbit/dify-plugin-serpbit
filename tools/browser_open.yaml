@@ -1,0 +1,91 @@
+identity:
+  name: browser_open
+  author: serpbit
+  label:
+    en_US: Browser Open
+    zh_Hans: 打开浏览器
+description:
+  human:
+    en_US: Opens a page in a browser session that stays open for the other browser tools, and returns the page and the session ID. End it with Browser Close. Uses browser traffic.
+    zh_Hans: 在保持打开的浏览器会话中打开页面，供其他浏览器工具继续使用，并返回页面内容和会话 ID。用完请使用“关闭浏览器”。消耗浏览器流量。
+  llm: Starts a browser session on a page and returns the session_id, the page's text and its numbered elements. Use it when a task takes several steps on a site; browser_click, browser_type, browser_navigate, browser_snapshot and browser_screenshot then work in the session. To read one page, browser_fetch is simpler. Always end the session with browser_close when the task is done.
+parameters:
+- name: url
+  type: string
+  required: true
+  label:
+    en_US: URL
+    zh_Hans: 网址
+  human_description:
+    en_US: The address of the page, on a public website.
+    zh_Hans: 页面地址，须为公开网站。
+  llm_description: The full address of the page, starting with https:// or http://.
+  form: llm
+- name: country
+  type: string
+  required: false
+  label:
+    en_US: Country
+    zh_Hans: 国家
+  human_description:
+    en_US: 'Two-letter code of the country the page is opened from: us, gb, de. Default us.'
+    zh_Hans: 从哪个国家打开页面，两位代码：us、gb、de。默认 us。
+  llm_description: Two-letter code of the country to open the page from, e.g. us, gb, de. Leave out for us.
+  form: llm
+- name: engine
+  type: select
+  required: false
+  label:
+    en_US: Browser
+    zh_Hans: 浏览器
+  human_description:
+    en_US: Automatic takes the browser that works better on the site.
+    zh_Hans: “自动”会选择更适合该网站的浏览器。
+  form: form
+  default: auto
+  options:
+  - value: auto
+    label:
+      en_US: Automatic
+      zh_Hans: 自动
+  - value: chrome
+    label:
+      en_US: Chrome
+      zh_Hans: Chrome
+  - value: firefox
+    label:
+      en_US: Firefox
+      zh_Hans: Firefox
+- name: profile
+  type: string
+  required: false
+  label:
+    en_US: Saved profile
+    zh_Hans: 已保存的配置文件
+  human_description:
+    en_US: The ID (p_...) of a browser profile saved at Serpbit. The session starts with its cookies and sign-ins and saves them back when it ends.
+    zh_Hans: 在 Serpbit 保存的浏览器配置文件 ID（p_...）。会话会带上其中的 Cookie 和登录状态，并在结束时保存回去。
+  form: form
+- name: show_live_view
+  type: boolean
+  required: false
+  label:
+    en_US: Show the live view link
+    zh_Hans: 显示实时画面链接
+  human_description:
+    en_US: Put the link to the live view in the text, so that a person can watch the browser and take it over. Whoever has the link controls the browser. The link is always in the variable live_view_url.
+    zh_Hans: 在文本中给出实时画面链接，便于他人观看并接管浏览器。持有链接的人可以控制浏览器。变量 live_view_url 中始终包含该链接。
+  form: form
+  default: false
+output_schema:
+  type: object
+  properties:
+    session_id:
+      type: string
+      description: The session, for the other browser tools.
+    live_view_url:
+      type: string
+      description: A link to watch the browser and take it over. Whoever has it controls the browser.
+extra:
+  python:
+    source: tools/browser_open.py

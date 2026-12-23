@@ -1,0 +1,109 @@
+identity:
+  name: browser_fetch
+  author: serpbit
+  label:
+    en_US: Browser Fetch
+    zh_Hans: 浏览器读取页面
+description:
+  human:
+    en_US: Opens one page in a cloud browser and returns its text and links as Markdown. For pages that need JavaScript or a visitor from another country. Uses browser traffic, usually 1 to 10 MB a page.
+    zh_Hans: 在云端浏览器中打开一个页面，以 Markdown 返回正文和链接。适合需要 JavaScript 或需从其他国家访问的页面。消耗浏览器流量，通常每页 1 到 10 MB。
+  llm: Opens one web page in a real browser and returns its text as Markdown with its links, and a page check that says whether the site's own page came back. Use it to read a page whose address you know. For several steps on a site, such as clicking or typing, use browser_open. To search the web use google_search. Can take up to a minute.
+parameters:
+- name: url
+  type: string
+  required: true
+  label:
+    en_US: URL
+    zh_Hans: 网址
+  human_description:
+    en_US: The address of the page, on a public website.
+    zh_Hans: 页面地址，须为公开网站。
+  llm_description: The full address of the page, starting with https:// or http://.
+  form: llm
+- name: country
+  type: string
+  required: false
+  label:
+    en_US: Country
+    zh_Hans: 国家
+  human_description:
+    en_US: 'Two-letter code of the country the page is opened from: us, gb, de. Default us.'
+    zh_Hans: 从哪个国家打开页面，两位代码：us、gb、de。默认 us。
+  llm_description: Two-letter code of the country to open the page from, e.g. us, gb, de. Leave out for us.
+  form: llm
+- name: page_text_length
+  type: number
+  required: false
+  label:
+    en_US: Text length
+    zh_Hans: 正文长度
+  human_description:
+    en_US: The most characters of the page's text, 500 to 100000.
+    zh_Hans: 页面正文的最大字符数，500 到 100000。
+  form: form
+  default: 6000
+  min: 500
+  max: 100000
+- name: screenshot
+  type: boolean
+  required: false
+  label:
+    en_US: Screenshot
+    zh_Hans: 截图
+  human_description:
+    en_US: Also return a picture of the visible part of the page, in files.
+    zh_Hans: 同时在 files 中返回页面可见部分的截图。
+  form: form
+  default: false
+- name: wait
+  type: select
+  required: false
+  label:
+    en_US: Wait for
+    zh_Hans: 等待
+  human_description:
+    en_US: When the page counts as loaded. The network going quiet suits pages that load their content late.
+    zh_Hans: 何时视为页面已加载。“网络空闲”适合内容加载较晚的页面。
+  form: form
+  default: load
+  options:
+  - value: load
+    label:
+      en_US: The page and its pictures
+      zh_Hans: 页面及图片
+  - value: domcontentloaded
+    label:
+      en_US: The text only
+      zh_Hans: 仅正文
+  - value: networkidle
+    label:
+      en_US: The network going quiet
+      zh_Hans: 网络空闲
+- name: engine
+  type: select
+  required: false
+  label:
+    en_US: Browser
+    zh_Hans: 浏览器
+  human_description:
+    en_US: Automatic takes the browser that works better on the site.
+    zh_Hans: “自动”会选择更适合该网站的浏览器。
+  form: form
+  default: auto
+  options:
+  - value: auto
+    label:
+      en_US: Automatic
+      zh_Hans: 自动
+  - value: chrome
+    label:
+      en_US: Chrome
+      zh_Hans: Chrome
+  - value: firefox
+    label:
+      en_US: Firefox
+      zh_Hans: Firefox
+extra:
+  python:
+    source: tools/browser_fetch.py

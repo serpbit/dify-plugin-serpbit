@@ -10,7 +10,7 @@ import requests
 from dify_plugin import Tool
 from dify_plugin.entities.tool import ToolInvokeMessage
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 API_URL = "https://api.serpbit.com"
 KEYS_URL = "https://app.serpbit.com/keys?ref=dify"
 
@@ -92,21 +92,21 @@ def google(tool: Tool, path: str, tool_parameters: dict[str, Any], results: str,
     if not as_json:
         query["output"] = "md"
     response = call(tool.runtime.credentials, "GET", path, params=query)
-    if response.status_code == 422 and _body(response).get("error") == "no_results":
+    if response.status_code == 422 and json_body(response).get("error") == "no_results":
         # Google has nothing for the query. That is an answer, and it is not billed.
-        body = _body(response)
+        body = json_body(response)
         if as_json:
             yield tool.create_json_message({**body, results: []})
             yield tool.create_variable_message("results", [])
         else:
             yield tool.create_text_message(f"No results. {body.get('message') or ''}".strip())
         return
-    _refuse(response, tool.runtime.credentials)
+    refuse(response, tool.runtime.credentials)
     if not as_json:
         response.encoding = "utf-8"
         yield tool.create_text_message(response.text)
         return
-    answer = _body(response)
+    answer = json_body(response)
     yield tool.create_json_message(answer)
     yield tool.create_variable_message("results", answer.get(results) or [])
 
@@ -119,8 +119,8 @@ def resolve(tool: Tool, tool_parameters: dict[str, Any]) -> Generator[ToolInvoke
     until = time.monotonic() + RESOLVE_SECONDS
     while True:
         response = call(tool.runtime.credentials, "POST", "/v1/resolve", json={"request_id": request_id, "wait": True})
-        _refuse(response, tool.runtime.credentials)
-        answer = _body(response)
+        refuse(response, tool.runtime.credentials)
+        answer = json_body(response)
         pause = _pause(answer.get("retry_after") or response.headers.get("Retry-After"), 5, 60)
         if answer.get("status") == "complete" or time.monotonic() + pause >= until:
             break
@@ -138,12 +138,14 @@ def resolve(tool: Tool, tool_parameters: dict[str, Any]) -> Generator[ToolInvoke
 
 def check_key(credentials: dict[str, Any]) -> None:
     """Raise unless Serpbit accepts the key. The call is free."""
-    _refuse(call(credentials, "GET", "/v1/browser/usage"), credentials)
+    refuse(call(credentials, "GET", "/v1/browser/usage"), credentials)
 
 
-def call(credentials: dict[str, Any], method: str, path: str, **kwargs: Any) -> requests.Response:
-    """One API call. One over the plan's limit waits for its turn, and a failed one is tried again. The Idempotency-Key
-    stays the same, so a call is never billed twice."""
+def call(
+    credentials: dict[str, Any], method: str, path: str, *, once: bool = False, timeout: tuple[int, int] = TIMEOUT, **kwargs: Any
+) -> requests.Response:
+    """One API call. One over the plan's limit waits for its turn, and a failed one is tried again unless it must go out
+    once. The Idempotency-Key stays the same, so a call is never billed twice."""
     key = str(credentials.get("api_key") or "").strip()
     if not key:
         raise SerpbitError(f"Add a Serpbit API key: {KEYS_URL}")
@@ -155,10 +157,12 @@ def call(credentials: dict[str, Any], method: str, path: str, **kwargs: Any) -> 
     started, failures, waited = time.monotonic(), 0, 0.0
     while True:
         try:
-            response = requests.request(method, API_URL + path, headers=headers, timeout=TIMEOUT, allow_redirects=False, **kwargs)
+            response = requests.request(method, API_URL + path, headers=headers, timeout=timeout, allow_redirects=False, **kwargs)
         except (requests.ConnectionError, requests.Timeout) as e:
+            if once:
+                raise SerpbitError(f"Serpbit did not answer ({type(e).__name__}). The browser may have done what was asked.") from None
             failures += 1
-            if failures == TRIES or time.monotonic() - started >= TIMEOUT[1]:
+            if failures == TRIES or time.monotonic() - started >= timeout[1]:
                 raise SerpbitError(f"Serpbit did not answer ({type(e).__name__}). A failed call is not billed.") from None
             time.sleep(failures)
             continue
@@ -167,7 +171,7 @@ def call(credentials: dict[str, Any], method: str, path: str, **kwargs: Any) -> 
             waited += pause
             if waited > TURN_SECONDS:
                 return response
-        elif response.status_code in FAILED:
+        elif response.status_code in FAILED and not once:
             failures += 1
             pause = _pause(response.headers.get("Retry-After"), failures, None)
             if failures == TRIES or pause > LONGEST_PAUSE:
@@ -185,7 +189,7 @@ def _pause(value: Any, default: float, cap: float | None) -> float:
     return pause if cap is None else min(pause, cap)
 
 
-def _body(response: requests.Response) -> dict[str, Any]:
+def json_body(response: requests.Response) -> dict[str, Any]:
     try:
         body = response.json()
     except ValueError:
@@ -193,11 +197,11 @@ def _body(response: requests.Response) -> dict[str, Any]:
     return body if isinstance(body, dict) else {}
 
 
-def _refuse(response: requests.Response, credentials: dict[str, Any]) -> None:
+def refuse(response: requests.Response, credentials: dict[str, Any]) -> None:
     """Raise a refusal in the API's own words, with its request ID and never with the key."""
     if response.status_code < 300:
         return
-    body = _body(response)
+    body = json_body(response)
     if response.status_code == 401:
         text = f"Serpbit did not accept the API key. Check it at {KEYS_URL}"
     elif response.status_code == 402:
@@ -206,5 +210,10 @@ def _refuse(response: requests.Response, credentials: dict[str, Any]) -> None:
         text = str(body.get("message") or f"Serpbit answered {response.status_code}")
     if body.get("request_id"):
         text += f" (request ID {body['request_id']})"
+    raise SerpbitError(masked(text, credentials))
+
+
+def masked(text: str, credentials: dict[str, Any]) -> str:
+    """An error's text without the key."""
     key = str(credentials.get("api_key") or "").strip()
-    raise SerpbitError(_KEY.sub("[key]", text.replace(key, "[key]") if key else text)[:600])
+    return _KEY.sub("[key]", text.replace(key, "[key]") if key else text)[:600]

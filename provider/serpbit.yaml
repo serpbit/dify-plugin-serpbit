@@ -2,13 +2,13 @@ identity:
   author: serpbit
   name: serpbit
   label:
-    en_US: Serpbit Google Search
-    zh_Hans: Serpbit Google 搜索
-    ja_JP: Serpbit Google 検索
+    en_US: Serpbit Google Search and Browser
+    zh_Hans: Serpbit Google 搜索与浏览器
+    ja_JP: Serpbit Google 検索とブラウザ
   description:
-    en_US: Google Search, News, AI Mode, Shopping, Maps, Images, Videos and Autocomplete as tools. Markdown for agents, JSON lists for workflows. 1,000 free credits a month.
-    zh_Hans: 将 Google 搜索、新闻、AI 模式、购物、地图、图片、视频和自动补全作为工具使用。为智能体输出 Markdown，为工作流输出 JSON 列表。每月 1,000 免费积分。
-    ja_JP: Google 検索、ニュース、AI モード、ショッピング、マップ、画像、動画、オートコンプリートをツールとして利用できます。エージェントには Markdown、ワークフローには JSON リストを返します。毎月 1,000 クレジット無料。
+    en_US: Google Search, News, AI Mode, Shopping, Maps, Images and Videos as tools, and a cloud browser that reads web pages, clicks and types. Markdown for agents, JSON lists for workflows. Free plan, no card needed.
+    zh_Hans: 将 Google 搜索、新闻、AI 模式、购物、地图、图片和视频作为工具使用，并提供可读取网页、点击和输入的云端浏览器。为智能体输出 Markdown，为工作流输出 JSON 列表。提供免费方案，无需银行卡。
+    ja_JP: Google 検索、ニュース、AI モード、ショッピング、マップ、画像、動画をツールとして利用でき、ウェブページの閲覧、クリック、入力ができるクラウドブラウザも使えます。エージェントには Markdown、ワークフローには JSON リストを返します。無料プランあり、カード不要。
   icon: icon.svg
   icon_dark: icon-dark.svg
   tags:
@@ -25,8 +25,8 @@ credentials_for_provider:
       en_US: sb_live_...
       zh_Hans: sb_live_...
     help:
-      en_US: Create a key. 1,000 credits a month are free, no card needed.
-      zh_Hans: 创建密钥。每月 1,000 免费积分，无需银行卡。
+      en_US: Create a key. The free plan needs no card.
+      zh_Hans: 创建密钥。免费方案无需银行卡。
     url: https://app.serpbit.com/keys?ref=dify
 tools:
 - tools/google_search.yaml
@@ -39,6 +39,14 @@ tools:
 - tools/google_videos.yaml
 - tools/google_autocomplete.yaml
 - tools/google_resolve_links.yaml
+- tools/browser_fetch.yaml
+- tools/browser_open.yaml
+- tools/browser_navigate.yaml
+- tools/browser_click.yaml
+- tools/browser_type.yaml
+- tools/browser_snapshot.yaml
+- tools/browser_screenshot.yaml
+- tools/browser_close.yaml
 extra:
   python:
     source: provider/serpbit.py

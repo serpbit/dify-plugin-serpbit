@@ -1,0 +1,39 @@
+identity:
+  name: browser_snapshot
+  author: serpbit
+  label:
+    en_US: Browser Snapshot
+    zh_Hans: 浏览器页面快照
+description:
+  human:
+    en_US: Reads the current page of an open browser session again, without loading it.
+    zh_Hans: 重新读取已打开的浏览器会话中的当前页面，不重新加载。
+  llm: Reads the current page of an open browser session again without loading it, and returns its text and its numbered elements. Use it when the page has changed by itself. browser_click and browser_type already return the page, so it is not needed after them.
+parameters:
+- name: session_id
+  type: string
+  required: true
+  label:
+    en_US: Session ID
+    zh_Hans: 会话 ID
+  human_description:
+    en_US: The session_id that Browser Open returned.
+    zh_Hans: “打开浏览器”返回的 session_id。
+  llm_description: The session_id that browser_open returned, such as s_0123456789abcdef.
+  form: llm
+- name: page_text_length
+  type: number
+  required: false
+  label:
+    en_US: Text length
+    zh_Hans: 正文长度
+  human_description:
+    en_US: The most characters of the page's text, 500 to 100000.
+    zh_Hans: 页面正文的最大字符数，500 到 100000。
+  form: form
+  default: 6000
+  min: 500
+  max: 100000
+extra:
+  python:
+    source: tools/browser_snapshot.py

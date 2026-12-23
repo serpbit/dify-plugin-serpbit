@@ -1,0 +1,51 @@
+identity:
+  name: browser_click
+  author: serpbit
+  label:
+    en_US: Browser Click
+    zh_Hans: 浏览器点击
+description:
+  human:
+    en_US: Clicks an element of the page in an open browser session and returns the page that follows.
+    zh_Hans: 点击已打开的浏览器会话中页面上的某个元素，并返回点击后的页面。
+  llm: Clicks an element of the page in an open browser session, by its number in the latest page, and returns the page that follows with new numbers. Use it for links, buttons, tabs, checkboxes and menus. To enter text use browser_type.
+parameters:
+- name: session_id
+  type: string
+  required: true
+  label:
+    en_US: Session ID
+    zh_Hans: 会话 ID
+  human_description:
+    en_US: The session_id that Browser Open returned.
+    zh_Hans: “打开浏览器”返回的 session_id。
+  llm_description: The session_id that browser_open returned, such as s_0123456789abcdef.
+  form: llm
+- name: ref
+  type: number
+  required: true
+  label:
+    en_US: Element number
+    zh_Hans: 元素编号
+  human_description:
+    en_US: The number of the element in the list of elements that the last browser tool returned.
+    zh_Hans: 上一个浏览器工具返回的元素列表中该元素的编号。
+  llm_description: The number of the element in the elements of the latest page. Numbers change with every page returned.
+  form: llm
+  min: 1
+- name: page_text_length
+  type: number
+  required: false
+  label:
+    en_US: Text length
+    zh_Hans: 正文长度
+  human_description:
+    en_US: The most characters of the page's text, 500 to 100000.
+    zh_Hans: 页面正文的最大字符数，500 到 100000。
+  form: form
+  default: 6000
+  min: 500
+  max: 100000
+extra:
+  python:
+    source: tools/browser_click.py

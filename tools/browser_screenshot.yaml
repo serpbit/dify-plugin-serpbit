@@ -1,0 +1,37 @@
+identity:
+  name: browser_screenshot
+  author: serpbit
+  label:
+    en_US: Browser Screenshot
+    zh_Hans: 浏览器截图
+description:
+  human:
+    en_US: Takes a picture of the page in an open browser session and returns it as a file.
+    zh_Hans: 对已打开的浏览器会话中的页面截图，并以文件形式返回。
+  llm: 'Takes a picture of the page in an open browser session and gives it to the user as a file. You do not see the picture: to read the page yourself use browser_snapshot. Use it when the user asks to see the page.'
+parameters:
+- name: session_id
+  type: string
+  required: true
+  label:
+    en_US: Session ID
+    zh_Hans: 会话 ID
+  human_description:
+    en_US: The session_id that Browser Open returned.
+    zh_Hans: “打开浏览器”返回的 session_id。
+  llm_description: The session_id that browser_open returned, such as s_0123456789abcdef.
+  form: llm
+- name: full_page
+  type: boolean
+  required: false
+  label:
+    en_US: Whole page
+    zh_Hans: 整个页面
+  human_description:
+    en_US: The whole page, not only its visible part.
+    zh_Hans: 截取整个页面，而不仅是可见部分。
+  form: form
+  default: false
+extra:
+  python:
+    source: tools/browser_screenshot.py

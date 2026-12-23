@@ -1,0 +1,26 @@
+identity:
+  name: browser_close
+  author: serpbit
+  label:
+    en_US: Browser Close
+    zh_Hans: 关闭浏览器
+description:
+  human:
+    en_US: Ends a browser session and says how much traffic it used. A session nobody uses ends by itself after 10 minutes.
+    zh_Hans: 结束浏览器会话，并返回其使用的流量。闲置的会话会在 10 分钟后自动结束。
+  llm: Ends a browser session that browser_open started. Call it once the task in the session is done.
+parameters:
+- name: session_id
+  type: string
+  required: true
+  label:
+    en_US: Session ID
+    zh_Hans: 会话 ID
+  human_description:
+    en_US: The session_id that Browser Open returned.
+    zh_Hans: “打开浏览器”返回的 session_id。
+  llm_description: The session_id that browser_open returned, such as s_0123456789abcdef.
+  form: llm
+extra:
+  python:
+    source: tools/browser_close.py

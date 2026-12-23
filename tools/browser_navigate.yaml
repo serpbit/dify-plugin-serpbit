@@ -1,0 +1,50 @@
+identity:
+  name: browser_navigate
+  author: serpbit
+  label:
+    en_US: Browser Navigate
+    zh_Hans: 浏览器跳转
+description:
+  human:
+    en_US: Opens another address in an open browser session, keeping its cookies, and returns the page. Uses browser traffic.
+    zh_Hans: 在已打开的浏览器会话中访问另一个地址（保留 Cookie）并返回页面。消耗浏览器流量。
+  llm: Opens an address in an open browser session, keeping its cookies, and returns the page's text and its numbered elements. To follow a link on the current page browser_click works too. To read the current page again use browser_snapshot.
+parameters:
+- name: session_id
+  type: string
+  required: true
+  label:
+    en_US: Session ID
+    zh_Hans: 会话 ID
+  human_description:
+    en_US: The session_id that Browser Open returned.
+    zh_Hans: “打开浏览器”返回的 session_id。
+  llm_description: The session_id that browser_open returned, such as s_0123456789abcdef.
+  form: llm
+- name: url
+  type: string
+  required: true
+  label:
+    en_US: URL
+    zh_Hans: 网址
+  human_description:
+    en_US: The address of the page, on a public website.
+    zh_Hans: 页面地址，须为公开网站。
+  llm_description: The full address of the page, starting with https:// or http://.
+  form: llm
+- name: page_text_length
+  type: number
+  required: false
+  label:
+    en_US: Text length
+    zh_Hans: 正文长度
+  human_description:
+    en_US: The most characters of the page's text, 500 to 100000.
+    zh_Hans: 页面正文的最大字符数，500 到 100000。
+  form: form
+  default: 6000
+  min: 500
+  max: 100000
+extra:
+  python:
+    source: tools/browser_navigate.py
