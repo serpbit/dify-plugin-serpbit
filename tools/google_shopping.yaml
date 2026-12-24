@@ -6,8 +6,8 @@ identity:
     zh_Hans: Google 购物
 description:
   human:
-    en_US: Products from Google's Shopping tab with price, old price, store, rating, delivery and product ID. 2 credits a page.
-    zh_Hans: Google 购物标签页中的商品，包含价格、原价、商店、评分、配送和商品 ID。每页 2 积分。
+    en_US: Products from Google's Shopping tab with price, old price, store, rating, delivery and product ID. 5 credits a page.
+    zh_Hans: Google 购物标签页中的商品，包含价格、原价、商店、评分、配送和商品 ID。每页 5 积分。
   llm: Searches Google Shopping and returns products with price, store, rating, reviews, delivery and a product_id. Use it to find products and compare prices. For every store's offer on one product, pass its product_id to google_shopping_product.
 parameters:
 - name: query
@@ -61,8 +61,8 @@ parameters:
     en_US: Pages
     zh_Hans: 页数
   human_description:
-    en_US: Pages 1 to N in one call, about 40 products each. Each page costs 2 credits.
-    zh_Hans: 一次获取第 1 到第 N 页，每页约 40 件商品。每页消耗 2 积分。
+    en_US: Pages 1 to N in one call, about 40 products each. Each page costs 5 credits.
+    zh_Hans: 一次获取第 1 到第 N 页，每页约 40 件商品。每页消耗 5 积分。
   form: form
   default: 1
   min: 1

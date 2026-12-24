@@ -6,8 +6,8 @@ identity:
     zh_Hans: Google 图片
 description:
   human:
-    en_US: Pictures from Google Images with the original image's address, its size and the page it is on. 2 credits a page.
-    zh_Hans: Google 图片搜索结果，包含原图地址、尺寸和所在页面。每页 2 积分。
+    en_US: Pictures from Google Images with the original image's address, its size and the page it is on. 4 credits a page.
+    zh_Hans: Google 图片搜索结果，包含原图地址、尺寸和所在页面。每页 4 积分。
   llm: Searches Google Images and returns pictures, each with the original image's URL, its size and the page it is on. Use it when the answer is a picture.
 parameters:
 - name: query
@@ -138,8 +138,8 @@ parameters:
     en_US: Pages
     zh_Hans: 页数
   human_description:
-    en_US: Pages 1 to N in one call, about 100 pictures each. Each page costs 2 credits.
-    zh_Hans: 一次获取第 1 到第 N 页，每页约 100 张图片。每页消耗 2 积分。
+    en_US: Pages 1 to N in one call, about 100 pictures each. Each page costs 4 credits.
+    zh_Hans: 一次获取第 1 到第 N 页，每页约 100 张图片。每页消耗 4 积分。
   form: form
   default: 1
   min: 1

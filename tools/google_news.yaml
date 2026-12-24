@@ -6,8 +6,8 @@ identity:
     zh_Hans: Google 新闻
 description:
   human:
-    en_US: Articles from Google's News tab with publisher, date and snippet. Can also read the text of the first articles. 1 credit a page.
-    zh_Hans: Google 新闻标签页中的文章，包含媒体、日期和摘要，还可读取前几篇文章的正文。每页 1 积分。
+    en_US: Articles from Google's News tab with publisher, date and snippet. Can also read the text of the first articles. 2 credits a page.
+    zh_Hans: Google 新闻标签页中的文章，包含媒体、日期和摘要，还可读取前几篇文章的正文。每页 2 积分。
   llm: Searches Google News and returns articles with publisher, date, link and snippet. Use it for news and recent events. For the web at large use google_search.
 parameters:
 - name: query
@@ -123,8 +123,8 @@ parameters:
     en_US: Pages
     zh_Hans: 页数
   human_description:
-    en_US: Pages 1 to N in one call, about ten articles each. Each page costs 1 credit.
-    zh_Hans: 一次获取第 1 到第 N 页，每页约 10 篇文章。每页消耗 1 积分。
+    en_US: Pages 1 to N in one call, about ten articles each. Each page costs 2 credits.
+    zh_Hans: 一次获取第 1 到第 N 页，每页约 10 篇文章。每页消耗 2 积分。
   form: form
   default: 1
   min: 1

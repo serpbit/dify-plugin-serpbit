@@ -6,8 +6,8 @@ identity:
     zh_Hans: Google 搜索
 description:
   human:
-    en_US: 'Google''s results page: results with links and snippets, the AI Overview, People also ask, top stories, the knowledge panel and ads. Can also read the text of the first results'' pages. 1 credit a page.'
-    zh_Hans: Google 搜索结果页：结果链接与摘要、AI 概览、相关问题、热门新闻、知识面板和广告，还可读取前几个结果页面的正文。每页 1 积分。
+    en_US: 'Google''s results page: results with links and snippets, the AI Overview, People also ask, top stories, the knowledge panel and ads. Can also read the text of the first results'' pages. 3 credits a page, or 1 with Results only.'
+    zh_Hans: Google 搜索结果页：结果链接与摘要、AI 概览、相关问题、热门新闻、知识面板和广告，还可读取前几个结果页面的正文。每页 3 积分，开启“仅搜索结果”后为 1 积分。
   llm: 'Searches Google and returns the results page: results with title, link and snippet, the AI Overview when the page has one, People also ask, top stories, the knowledge panel and related searches. The tool for general questions about the web. For one kind of result use google_news, google_shopping, google_maps, google_images or google_videos; for Google''s own written answer use google_ai_mode.'
 parameters:
 - name: query
@@ -110,8 +110,8 @@ parameters:
     en_US: Pages
     zh_Hans: 页数
   human_description:
-    en_US: Pages 1 to N in one call, about ten results each. Each page costs 1 credit.
-    zh_Hans: 一次获取第 1 到第 N 页，每页约 10 条结果。每页消耗 1 积分。
+    en_US: Pages 1 to N in one call, about ten results each. Each page costs 3 credits, or 1 with Results only.
+    zh_Hans: 一次获取第 1 到第 N 页，每页约 10 条结果。每页消耗 3 积分，开启“仅搜索结果”后为 1 积分。
   form: form
   default: 1
   min: 1
@@ -162,6 +162,17 @@ parameters:
     label:
       en_US: Desktop
       zh_Hans: 桌面
+- name: light
+  type: boolean
+  required: false
+  label:
+    en_US: Results only
+    zh_Hans: 仅搜索结果
+  human_description:
+    en_US: The results without the AI Overview and the other blocks, for 1 credit a page instead of 3. It always reads the desktop page, so Device is not used.
+    zh_Hans: 只返回搜索结果，不含 AI 概览和其他版块，每页 1 积分而不是 3 积分。始终读取桌面版结果页，“设备”设置不起作用。
+  form: form
+  default: false
 - name: output
   type: select
   required: false

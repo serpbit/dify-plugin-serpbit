@@ -145,6 +145,29 @@ def test_a_later_page_is_asked_alone():
     assert api.params({"query": "x", "start": 0, "pages": 2}) == {"q": "x", "pages": 2}
 
 
+def test_results_only_reads_the_desktop_page():
+    assert api.params({"query": "x", "light": True, "device": "mobile", "pages": 2}) == {
+        "q": "x", "light": 1, "device": "desktop", "pages": 2}
+    assert api.params({"query": "x", "light": True, "start": 10}) == {"q": "x", "light": 1, "device": "desktop", "start": 10}
+    assert api.params({"query": "x", "light": False, "device": "mobile"}) == {"q": "x", "device": "mobile"}
+
+
+def test_the_readme_and_the_tools_name_the_same_prices():
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    prices = {"google_search": 3, "google_news": 2, "google_ai_mode": 2, "google_shopping": 5, "google_shopping_product": 2,
+              "google_maps": 2, "google_images": 4, "google_videos": 2, "google_autocomplete": 1}
+    for name, credits in prices.items():
+        t = TOOLS[name]
+        row = re.search(rf"^\| {re.escape(t['identity']['label']['en_US'])} \|.*\| ([^|]+) \|$", readme, re.M)
+        assert row and row[1].startswith(str(credits)), name
+        human = t["description"]["human"]
+        assert re.search(rf"\b{credits} credits?\b", human["en_US"]) and f"{credits} 积分" in human["zh_Hans"], name
+        for p in t["parameters"]:
+            if p["name"] == "pages":
+                assert f"costs {credits} credits" in p["human_description"]["en_US"], name
+                assert f"消耗 {credits} 积分" in p["human_description"]["zh_Hans"], name
+
+
 def test_a_number_that_is_not_one():
     with pytest.raises(api.SerpbitError, match="pages must be a whole number"):
         api.params({"query": "x", "pages": "many"})

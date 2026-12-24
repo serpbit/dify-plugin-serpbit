@@ -6,8 +6,8 @@ identity:
     zh_Hans: Google 地图
 description:
   human:
-    en_US: Places from Google Maps with type, rating, reviews, address, phone, website, hours and coordinates. 1 credit a page.
-    zh_Hans: Google 地图中的地点，包含类型、评分、评论数、地址、电话、网站、营业时间和坐标。每页 1 积分。
+    en_US: Places from Google Maps with type, rating, reviews, address, phone, website, hours and coordinates. 2 credits a page.
+    zh_Hans: Google 地图中的地点，包含类型、评分、评论数、地址、电话、网站、营业时间和坐标。每页 2 积分。
   llm: 'Searches Google Maps and returns places with type, rating, reviews, address, phone, website, hours and coordinates. Use it to find businesses or places of a kind in an area. Put the kind of place in query and the area in location, or name both in query: dentists in Austin.'
 parameters:
 - name: query
@@ -74,8 +74,8 @@ parameters:
     en_US: Pages
     zh_Hans: 页数
   human_description:
-    en_US: Pages 1 to N in one call, 20 places each. Each page costs 1 credit.
-    zh_Hans: 一次获取第 1 到第 N 页，每页20 个地点。每页消耗 1 积分。
+    en_US: Pages 1 to N in one call, 20 places each. Each page costs 2 credits.
+    zh_Hans: 一次获取第 1 到第 N 页，每页20 个地点。每页消耗 2 积分。
   form: form
   default: 1
   min: 1

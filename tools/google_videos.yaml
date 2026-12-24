@@ -6,8 +6,8 @@ identity:
     zh_Hans: Google 视频
 description:
   human:
-    en_US: Videos from Google's Videos tab with link, length, platform, channel and date. 1 credit a page.
-    zh_Hans: Google 视频标签页中的视频，包含链接、时长、平台、频道和日期。每页 1 积分。
+    en_US: Videos from Google's Videos tab with link, length, platform, channel and date. 2 credits a page.
+    zh_Hans: Google 视频标签页中的视频，包含链接、时长、平台、频道和日期。每页 2 积分。
   llm: Searches Google's Videos tab and returns videos from YouTube, TikTok and other sites, each with its link, length, channel and date. Use it when the answer is a video.
 parameters:
 - name: query
@@ -114,8 +114,8 @@ parameters:
     en_US: Pages
     zh_Hans: 页数
   human_description:
-    en_US: Pages 1 to N in one call, ten videos each. Each page costs 1 credit.
-    zh_Hans: 一次获取第 1 到第 N 页，每页10 个视频。每页消耗 1 积分。
+    en_US: Pages 1 to N in one call, ten videos each. Each page costs 2 credits.
+    zh_Hans: 一次获取第 1 到第 N 页，每页10 个视频。每页消耗 2 积分。
   form: form
   default: 1
   min: 1

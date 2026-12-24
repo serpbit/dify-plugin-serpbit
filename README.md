@@ -12,7 +12,7 @@ Two sets of tools for Dify's agents, chatflows and workflows:
 
 1. Install **Serpbit Google Search and Browser** from the Dify Marketplace.
 2. Create an API key at [app.serpbit.com/keys](https://app.serpbit.com/keys?ref=dify). The free plan asks for no
-   card. It has 1,000 credits a month for the Google tools and 1 GB of traffic, once, to try the browser.
+   card. It has 3,000 credits a month for the Google tools and 1 GB of traffic, once, to try the browser.
 3. In Dify, open **Integrations > Tools** (**Plugins** in older versions), choose Serpbit and add the key. Dify checks it
    with a free call.
 
@@ -20,19 +20,19 @@ Two sets of tools for Dify's agents, chatflows and workflows:
 
 | Tool | What it returns | Credits |
 |---|---|---|
-| Google Search | Results, AI Overview, People also ask, top stories, knowledge panel, ads | 1 a page, 1 more for each page read |
-| Google News | Articles with publisher, date and snippet | 1 a page, 1 more for each article read |
+| Google Search | Results, AI Overview, People also ask, top stories, knowledge panel, ads | 3 a page, or 1 with Results only; 1 more for each page read |
+| Google News | Articles with publisher, date and snippet | 2 a page, 1 more for each article read |
 | Google AI Mode | A written answer with its sources | 2 |
-| Google Shopping | Products with price, store, rating and product ID | 2 a page |
-| Google Shopping Product | US stores' offers for one product, with delivery and total | 1 |
-| Google Maps | Places with rating, address, phone, website and hours | 1 a page |
-| Google Images | Pictures with the original's address and size | 2 a page |
-| Google Videos | Videos with link, length, channel and date | 1 a page |
+| Google Shopping | Products with price, store, rating and product ID | 5 a page |
+| Google Shopping Product | US stores' offers for one product, with delivery and total | 2 |
+| Google Maps | Places with rating, address, phone, website and hours | 2 a page |
+| Google Images | Pictures with the original's address and size | 4 a page |
+| Google Videos | Videos with link, length, channel and date | 2 a page |
 | Google Autocomplete | Google's suggestions for a phrase | 1 |
 | Resolve Links | Sites' own addresses for links behind Google's redirect | free |
 
-A call that fails costs nothing, and neither does a search Google has no results for.
-[Pricing](https://serpbit.com/pricing/?ref=dify) and the [API reference](https://serpbit.com/docs/?ref=dify) have the
+10,000 credits are $1. You buy them once, from $10, and they don't expire. A call that fails costs nothing, and neither
+does a search Google has no results for. [Pricing](https://serpbit.com/pricing/?ref=dify) and the [API reference](https://serpbit.com/docs/?ref=dify) have the
 details.
 
 ### Usage
@@ -62,6 +62,9 @@ the desktop page that is most of them. Search and News read the phone's page by 
 own addresses, though a later page or a search limited in time can still have redirects. When you need those addresses,
 pass the answer's `request_id` to **Resolve Links**. It also works for AI Mode's sources.
 
+**Results only.** This setting of Google Search returns the results without the AI Overview and the other blocks, for 1
+credit a page instead of 3. It always reads the desktop page.
+
 ## Browser tools
 
 | Tool | What it does |
@@ -75,8 +78,9 @@ pass the answer's `request_id` to **Resolve Links**. It also works for AI Mode's
 | Browser Screenshot | Takes a picture of the page as a file |
 | Browser Close | Ends the session and says how much traffic it used |
 
-The browser is billed by traffic in GB, not in credits. A page usually takes 1 to 10 MB, and each session at least 1 MB.
-[Browser plans](https://serpbit.com/browser-api/?ref=dify#browser-pricing) have the prices.
+The browser spends the same credits by its traffic: 10 a MB, which is $1 a GB, after the free traffic. A page usually
+takes 1 to 10 MB. A session is billed at least 1 MB, and at least 10 MB for each hour it is open.
+[Browser prices](https://serpbit.com/browser-api/?ref=dify#browser-pricing) have the details.
 
 **Read one page.** Browser Fetch is enough, in an agent or in a workflow: put the address in **URL** and use the node's
 `text`. With **Screenshot** on, the picture is in `files`. The line "Page check" says whether the site's own page came
@@ -86,7 +90,7 @@ back.
 comes back with its links, buttons and fields numbered, and the model picks the number. In a workflow, connect the
 `session_id` of Browser Open to the nodes that follow, and end with Browser Close.
 
-**Sessions.** A plan has a number of sessions open at once and a longest session: 1 session of up to 15 minutes on the
+**Sessions.** An account has a number of sessions open at once and a longest session: 1 session of up to 15 minutes on the
 free plan. Browser Fetch counts as a session while it runs. A session nobody uses ends after 10 minutes, for example when
 an agent forgets to close it or a workflow fails halfway.
 
