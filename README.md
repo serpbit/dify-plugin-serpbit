@@ -20,7 +20,7 @@ Two sets of tools for Dify's agents, chatflows and workflows:
 
 | Tool | What it returns | Credits |
 |---|---|---|
-| Google Search | Results, AI Overview, People also ask, top stories, knowledge panel, ads | 3 a page, or 1 with Results only; 1 more for each page read |
+| Google Search | Results, AI Overview, People also ask, top stories, knowledge panel | 3 a page, 1 more for each page read |
 | Google News | Articles with publisher, date and snippet | 2 a page, 1 more for each article read |
 | Google AI Mode | A written answer with its sources | 2 |
 | Google Shopping | Products with price, store, rating and product ID | 5 a page |
@@ -61,9 +61,6 @@ With Output on Markdown the answer is in `text`, and `results` is not set. A sea
 the desktop page that is most of them. Search and News read the phone's page by default, where most links are the sites'
 own addresses, though a later page or a search limited in time can still have redirects. When you need those addresses,
 pass the answer's `request_id` to **Resolve Links**. It also works for AI Mode's sources.
-
-**Results only.** This setting of Google Search returns the results without the AI Overview and the other blocks, for 1
-credit a page instead of 3. It always reads the desktop page.
 
 ## Browser tools
 

@@ -145,11 +145,10 @@ def test_a_later_page_is_asked_alone():
     assert api.params({"query": "x", "start": 0, "pages": 2}) == {"q": "x", "pages": 2}
 
 
-def test_results_only_reads_the_desktop_page():
-    assert api.params({"query": "x", "light": True, "device": "mobile", "pages": 2}) == {
-        "q": "x", "light": 1, "device": "desktop", "pages": 2}
-    assert api.params({"query": "x", "light": True, "start": 10}) == {"q": "x", "light": 1, "device": "desktop", "start": 10}
-    assert api.params({"query": "x", "light": False, "device": "mobile"}) == {"q": "x", "device": "mobile"}
+def test_results_only_is_gone():
+    assert "light" not in {p["name"] for p in TOOLS["google_search"]["parameters"]}
+    # A workflow saved with it runs as an ordinary search, on the device it names.
+    assert api.params({"query": "x", "light": True, "device": "mobile", "pages": 2}) == {"q": "x", "device": "mobile", "pages": 2}
 
 
 def test_the_readme_and_the_tools_name_the_same_prices():

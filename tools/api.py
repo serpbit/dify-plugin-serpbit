@@ -10,7 +10,7 @@ import requests
 from dify_plugin import Tool
 from dify_plugin.entities.tool import ToolInvokeMessage
 
-VERSION = "0.2.1"
+VERSION = "0.2.2"
 API_URL = "https://api.serpbit.com"
 KEYS_URL = "https://app.serpbit.com/keys?ref=dify"
 
@@ -74,11 +74,8 @@ def params(tool_parameters: dict[str, Any]) -> dict[str, Any]:
         out.pop("content")
     if "content" not in out:
         out.pop("content_chars", None)
-    # The results alone come from the desktop page only.
-    if out.get("light"):
-        out["device"] = "desktop"
-    else:
-        out.pop("light", None)
+    # Results only, a setting of 0.2.1: a workflow saved with it still sends it, and the API has one search now.
+    out.pop("light", None)
     # A later page alone and pages 1 to N don't combine: the later page is the one asked for.
     if out.get("start"):
         out.pop("pages", None)
